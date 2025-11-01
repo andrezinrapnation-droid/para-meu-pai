@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>Para Rafael - Mensagem do André</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #0a0c13 60%, #212b3b 100%);
+      color: #e9eaf3;
+      min-height: 100vh;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+    }
+    .mensagem {
+      margin-top: 60px;
+      margin-bottom: 40px;
+      text-align: center;
+      z-index: 10;
+      position: relative;
+    }
+    h1 {
+      font-size: 2.6rem;
+      letter-spacing: 1px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 0.3em;
+      color: #a5b4c5;
+      text-shadow: 0 6px 30px #17304b80;
+    }
+    p {
+      font-size: 1.3rem;
+      margin: 0.6em 0;
+      max-width: 530px;
+      color: #e9eaf3;
+      line-height: 1.5;
+      text-shadow: 0 2px 12px #253a4280;
+    }
+    /* Container da animação */
+    .shield-container {
+      margin-top: 30px;
+      position: relative;
+      width: 220px;
+      height: 270px;
+      z-index: 2;
+    }
+    .shield {
+      position: absolute;
+      left: 0; top: 0;
+      width: 220px; height: 270px;
+      background: none;
+    }
+    .shield path {
+      stroke: #a5b4c5;
+      stroke-width: 7;
+      fill: url(#metal-gradient);
+      filter: drop-shadow(0 10px 30px #212b3bcc);
+      opacity: 0;
+      animation: shieldAppear 2s forwards;
+    }
+    @keyframes shieldAppear {
+      to { opacity: 1; }
+    }
+    .shine {
+      position: absolute;
+      left: 60px; top: 72px;
+      width: 100px; height: 83px;
+      background: radial-gradient(circle, #dbefff11 0%, #2f466f00 85%);
+      border-radius: 50%;
+      filter: blur(8px);
+      opacity: 0;
+      animation: shine 2s 1.4s forwards;
+    }
+    @keyframes shine {
+      0%{ opacity:0; }
+      60%{ opacity:.5;}
+      100%{ opacity:.15;}
+    }
+    /* Detalhe listras do escudo */
+    .shield-lines {
+      stroke: #31475e;
+      stroke-width: 5;
+      opacity: 0;
+      animation: shieldLines 2s 1.2s forwards;
+    }
+    @keyframes shieldLines {
+      to { opacity: .9; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shield-container">
+    <svg class="shield" viewBox="0 0 220 270">
+      <defs>
+        <linearGradient id="metal-gradient" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3e495a"/>
+          <stop offset="100%" stop-color="#879bbb"/>
+        </linearGradient>
+      </defs>
+      <!-- Sombra forma escudo -->
+      <path d="M110,10 Q200,40 190,180 Q140,260 110,260 Q80,260 30,180 Q20,40 110,10 Z"/>
+      <!-- Linhas de força -->
+      <path class="shield-lines" d="M110,10 Q180,60 110,190 Q40,60 110,10 Z"/>
+      <path class="shield-lines" d="M110,60 Q160,100 110,190 Q60,100 110,60 Z"/>
+      <path class="shield-lines" d="M110,120 Q140,150 110,190 Q80,150 110,120 Z"/>
+    </svg>
+    <div class="shine"></div>
+  </div>
+  <div class="mensagem">
+    <h1>Rafael</h1>
+    <p>Pai forte, protetor, presente. Seu exemplo é meu escudo para a vida.</p>
+    <p>Agradeço cada abraço, cada conselho e cada gesto de coragem.</p>
+    <p>Com orgulho e carinho, seu filho André.</p>
+  </div>
+</body>
+</html>
